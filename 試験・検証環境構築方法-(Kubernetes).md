@@ -5,6 +5,8 @@ RStudioなど利用せずに、Kubernetesベースの無料コンテナホステ
 ### 1. Oktetoにアカウント登録＆ログイン
 Githubアカウントを利用しOktetoにログインしてください。
 
+https://cloud.okteto.com/#/login
+
 ![](https://i.ibb.co/tJYFgtV/RscEtpY.png)
 
 ログイン後、公式ドキュメントの手順のStep１～２に沿って、Kubectl及びOkteto CLIをダウンロードし、ローカルからOktetoへデプロイする環境を構築する。
