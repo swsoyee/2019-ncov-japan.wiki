@@ -60,5 +60,29 @@ https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/death.csv
 - 疫情地图标签 - 底部死亡者数；
 - 多维度比较标签 - 速报值与厚劳省的比较曲线中的速报值；
 
-#### 1.5.3 首页第三列
+#### 2.5.3 首页第三列
 感染者推移标签下的所有内容。
+
+## 3. 厚劳省每日汇总数据
+### 3.1 数据集位置
+基础数据：https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summary.csv
+咨询热线数据：https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/callCenter.csv
+
+### 3.2 数据来源
+在厚生劳动省的[报道发表资料](https://www.mhlw.go.jp/stf/houdou/index.html)中，从5月9日之后会每日发布统一格式的PDF汇总报告，因此5月9日之后的数据可从[列表里](https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summaryUrlList.csv)中获取。在这之前的[确诊](https://www.mhlw.go.jp/content/10906000/000627630.pdf)、[PCR检测](https://www.mhlw.go.jp/content/10906000/000627645.pdf)等厚劳省从各个省份收集而来的数据标准参差不齐，很难在完全统一的标准下进行数据汇总。由于本项目几乎是在疫情开始最初的时候就一致紧跟着所有数据，同时也收到过厚劳省数据分类标准变化、从公开到不公开、各种备注信息的影响，因此**所有数据仅反应数据发表当时的状况**，而不对过往数据进行订正。如厚劳省在后一天的汇总中对昨天的数据进行了备注，说由于某些原因昨天的数值是不正确的，今天的数值是在矫正了昨天的数值后的新增数的。由于厚劳省不对昨天发表的PDF文档进行订正，因此该项目也不对过往数据进行额外处理。
+
+### 3.3 数据采集方式
+
+
+### 3.4 数据修正
+
+
+### 3.5 数据使用方式
+
+#### 3.5.1 首页第一列
+
+
+#### 3.5.2 首页第二列
+
+
+#### 3.5.3 首页第三列
