@@ -65,21 +65,27 @@ https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/death.csv
 
 ## 3. 厚劳省每日汇总数据
 ### 3.1 数据集位置
-基础数据：https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summary.csv
+基础数据：https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summary.csv  
 咨询热线数据：https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/callCenter.csv
 
 ### 3.2 数据来源
-在厚生劳动省的[报道发表资料](https://www.mhlw.go.jp/stf/houdou/index.html)中，从5月9日之后会每日发布统一格式的PDF汇总报告，因此5月9日之后的数据可从[列表里](https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summaryUrlList.csv)中获取。在这之前的[确诊](https://www.mhlw.go.jp/content/10906000/000627630.pdf)、[PCR检测](https://www.mhlw.go.jp/content/10906000/000627645.pdf)等厚劳省从各个省份收集而来的数据标准参差不齐，很难在完全统一的标准下进行数据汇总。由于本项目几乎是在疫情开始最初的时候就一致紧跟着所有数据，同时也收到过厚劳省数据分类标准变化、从公开到不公开、各种备注信息的影响，因此**所有数据仅反应数据发表当时的状况**，而不对过往数据进行订正。  
+在厚生劳动省的[报道发表资料](https://www.mhlw.go.jp/stf/houdou/index.html)中，从5月9日之后会每日发布统一格式的PDF汇总报告，因此5月9日之后的数据可从[列表](https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summaryUrlList.csv)中获取。在这之前的[确诊](https://www.mhlw.go.jp/content/10906000/000627630.pdf)、[PCR检测](https://www.mhlw.go.jp/content/10906000/000627645.pdf)等厚劳省从各个省份收集而来的数据标准参差不齐，很难在完全统一的标准下进行数据汇总。由于本项目几乎是在疫情开始最初的时候就一致紧跟着所有数据，同时也收到过厚劳省数据分类标准变化、从公开到不公开、各种备注信息的影响，因此**所有数据仅反应数据发表当时的状况**，而不对过往数据进行订正。  
 如厚劳省在后一天的汇总中对昨天的数据进行了备注，说由于某些原因昨天的数值是不正确的，今天的数值是在矫正了昨天的数值后的新增数的。由于厚劳省不对昨天发表的PDF文档进行订正，因此该项目也不对过往数据进行额外处理。  
 也正因为如此，假设昨天发表的检测人数为`+1000`，今天订正昨天的正确检测人数为`+500`，而今天发表的检测人数为`+300`，则会在网站上看到检测人数为`-200`的现象发生。  
 实际：昨天 500 + 今天 300 = 800  
 发表：昨天 1000 + 今天 300 - 订正昨天（-500） = 800（网站显示为 +1000, -200）
 
 ### 3.3 数据采集方式
-
+1. 每日日本时间下午6点前后，厚生劳动省的报道发表资料页面会更新《新型コロナウイルス感染症の現在の状況と厚生労働省の対応について（令和x年x月x日版）》的消息内容；
+2. 在该页面中获得《【別紙１】各都道府県の検査陽性者の状況（空港検疫、チャーター便案件を除く国内事例）》的PDF地址加入到项目[列表](https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summaryUrlList.csv)中；
+3. 运行 R 脚本 [FetchSummary.R](https://github.com/swsoyee/2019-ncov-japan/blob/master/00_System/FetchSummary.R)，数据会自动更新到基础数据 [summary.csv](https://github.com/swsoyee/2019-ncov-japan/blob/master/50_Data/MHLW/summary.csv)；
+4. 由于PDF文件中不包含检疫的数值，因此根据当日消息页面修改检疫数值。
+5. 执行 [CreateTable.R](https://github.com/swsoyee/2019-ncov-japan/blob/master/00_System/CreateTable.R) 对数据预处理，以生成网站展示用的各类表格，从而减轻网站渲染压力。
 
 ### 3.4 数据修正
-
+1. 只收集当日发布的PDF表格中的数值，不根据备注中对昨日数据进行的订正进行修改。
+2. PDF表格中有单独一列 `确认中` 的数据，但是根据厚劳省本身提供的数值计算，会出现 `阳性者` < `治疗中` + `康复者` + `死亡` + `确认中` 的情况，因此不直接使用 `确认中` 的数值，而自行计算。
+3. 如果 `阳性者` - （ `治疗中` + `康复者` + `死亡` ）< 0，则假设负的人数为尚未康复人员，从 `康复者` 中减去负值，并将 `确认中` 设定为 0，但如果 `阳性者` - （ `治疗中` + `康复者` + `死亡` ）> 0，则将该值设为 `确认中` 的数值。因此本站的 `确认中` 数值和厚劳省发布的数值可能存在偏差。
 
 ### 3.5 数据使用方式
 
